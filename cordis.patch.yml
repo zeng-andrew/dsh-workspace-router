@@ -1,0 +1,15 @@
+# A bundle patch from the dsh-workspace-router plugin: wires the router row
+# onto the host composition. The row publishes the `workspaceRouter` service —
+# the channel-agnostic inbound conversation -> session resolver any channel
+# adapter calls before delivery — and registers the project-facing tools.
+#
+# Host-plane on purpose: channel adapters (dsh-comm, or a future feishu /
+# telegram / dingtalk adapter) are host-plane too, and a per-session preset
+# realm would make `workspaceRouter` invisible to them.
+
+- insert:
+    - id: dsh-workspace-router
+      name: 'dsh-workspace-router'
+      config:
+        assistantProjectId: assistant
+        threshold: 0.3
